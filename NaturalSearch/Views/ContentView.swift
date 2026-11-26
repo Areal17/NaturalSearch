@@ -174,6 +174,8 @@ private struct StatusBar: View {
             }
             Text(model.statusText)
             Spacer()
+            #if DEBUG
+            // Erzeugte Spotlight-Abfrage nur in Debug-Builds zur Diagnose anzeigen.
             if let query = model.queryString {
                 Text(query)
                     .font(.system(size: 9, design: .monospaced))
@@ -183,6 +185,7 @@ private struct StatusBar: View {
                     .textSelection(.enabled)
                     .help(query)
             }
+            #endif
         }
         .font(.callout)
         .foregroundStyle(.secondary)
